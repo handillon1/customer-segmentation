@@ -1,6 +1,6 @@
 # Customer Segmentation — Online Retail RFM Analysis
 
-End-to-end unsupervised learning project segmenting 5,852 UK retail customers using **RFM (Recency, Frequency, Monetary)** features and **K-Means clustering**. Data flows from raw CSV → PostgreSQL → Python (scikit-learn) → Tableau dashboard.
+End-to-end unsupervised learning project segmenting 5,852 customers of a UK-based online retailer using **RFM (Recency, Frequency, Monetary)** features and **K-Means clustering**. Data flows from raw CSV → PostgreSQL → Python (scikit-learn) → Tableau dashboard.
 
 **[View the interactive Tableau dashboard →](https://public.tableau.com/views/CustomerSegmentation-OnlineRetailRFMK-Means/Dashboard1)**
 
@@ -50,20 +50,25 @@ End-to-end unsupervised learning project segmenting 5,852 UK retail customers us
 
 ## Project Structure
 
-\`\`\`
+```
 customer-segmentation/
 ├── README.md
+├── LICENSE
+├── requirements.txt
 ├── .gitignore
 ├── sql/
 │   ├── 01_create_schema.sql       # raw + analytics schemas, raw.transactions table
 │   ├── 02_load_data.sql           # COPY both yearly CSVs into raw.transactions
-│   ├── 04_clean_transactions.sql  # analytics.clean_transactions view
+│   ├── 03_eda.sql                 # data checks: nulls, cancellations, duplicates, non-product codes
+│   ├── 04_clean_transactions.sql  # analytics.clean_transactions view (deduplicated)
 │   └── 05_customer_rfm.sql        # analytics.customer_rfm table
 ├── notebooks/
 │   └── 01_eda.ipynb               # EDA, scaling, K-Means, segment labeling
+├── dashboard/
+│   └── customer_segmentation_dashboard.twbx   # Tableau workbook
 ├── data/                          # (gitignored) raw + processed CSVs
 └── .env                           # (gitignored) PG_PASSWORD
-\`\`\`
+```
 
 ## How to Reproduce
 
@@ -76,10 +81,10 @@ customer-segmentation/
 
 1. **Download the dataset** from UCI and save both yearly CSVs as `retail_2009_2010.csv` and `retail_2010_2011.csv` in `C:\temp\`.
 2. **Create a Python environment**:
-   \`\`\`
+   ```
    conda create -n cluster python=3.11 pandas numpy scikit-learn matplotlib seaborn sqlalchemy psycopg2 python-dotenv jupyter -y
    conda activate cluster
-   \`\`\`
+   ```
 3. **Set up the database** by running each SQL script in order in pgAdmin.
 4. **Create a `.env` file** in the project root with `PG_PASSWORD=your_postgres_password`.
 5. **Run the notebook**: `jupyter notebook notebooks/01_eda.ipynb`.
