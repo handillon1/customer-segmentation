@@ -11,7 +11,7 @@ SELECT
     snap.snapshot_date - MAX(t.invoice_date)::date AS recency_days,
     COUNT(DISTINCT t.invoice) AS frequency,
     SUM(t.line_revenue)::numeric(12,2) AS monetary,
-    AVG(t.line_revenue)::numeric(12,2) AS avg_basket,
+    (SUM(t.line_revenue) / COUNT(DISTINCT t.invoice))::numeric(12,2) AS avg_basket,
     MIN(t.invoice_date)::date AS first_purchase,
     MAX(t.invoice_date)::date AS last_purchase
 FROM analytics.clean_transactions t
