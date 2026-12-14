@@ -1,7 +1,7 @@
 CREATE SCHEMA IF NOT EXISTS raw;
 CREATE SCHEMA IF NOT EXISTS analytics;
 
-CREATE TABLE raw.transactions (
+CREATE TABLE IF NOT EXISTS raw.transactions (
     invoice        TEXT,
     stock_code     TEXT,
     description    TEXT,

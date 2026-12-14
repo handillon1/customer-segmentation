@@ -26,7 +26,7 @@ End-to-end unsupervised learning project segmenting 5,852 customers of a UK-base
 
 ## Tools and Stack
 
-- **PostgreSQL 16** (pgAdmin 4) — data warehousing, cleaning, and RFM feature engineering via SQL
+- **PostgreSQL 18** (pgAdmin 4) — data warehousing, cleaning, and RFM feature engineering via SQL
 - **Python 3 / Conda** — pandas, NumPy, scikit-learn, matplotlib, seaborn, SQLAlchemy
 - **Tableau Public** — interactive dashboard with KPI tiles, segment breakdowns, RFM scatter plot, and choropleth map
 - **Git / GitHub** — version control and portfolio publication
@@ -67,28 +67,37 @@ customer-segmentation/
 ├── dashboard/
 │   └── customer_segmentation_dashboard.twbx   # Tableau workbook
 ├── data/                          # (gitignored) raw + processed CSVs
-└── .env                           # (gitignored) PG_PASSWORD
+├── .env                           # (gitignored) PG_PASSWORD
+├── .env.example                   # template for .env
+├── scripts/
+│   └── prepare_data.py            # UCI .xlsx -> two CSVs for loading
 ```
 
 ## How to Reproduce
 
 ### Prerequisites
-- PostgreSQL 16 with a database named `retail`
-- Anaconda / Miniconda
-- Tableau Public (optional, for dashboard)
+- Python 3.11+
+- PostgreSQL 16 or newer (includes psql)
+- Tableau Public (optional, to open the dashboard workbook)
 
 ### Steps
-
-1. **Download the dataset** from UCI and save both yearly CSVs as `retail_2009_2010.csv` and `retail_2010_2011.csv` in `C:\temp\`.
-2. **Create a Python environment**:
+1. **Get the data.** Download [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii), unzip it, and put `online_retail_II.xlsx` in a `data/` folder in the project root.
+2. **Set up Python:**
    ```
-   conda create -n cluster python=3.11 pandas numpy scikit-learn matplotlib seaborn sqlalchemy psycopg2 python-dotenv jupyter -y
-   conda activate cluster
+   python -m venv .venv
+   .venv\Scripts\activate        # Windows (macOS/Linux: source .venv/bin/activate)
+   pip install -r requirements.txt
    ```
-3. **Set up the database** by running each SQL script in order in pgAdmin.
-4. **Create a `.env` file** in the project root with `PG_PASSWORD=your_postgres_password`.
-5. **Run the notebook**: `jupyter notebook notebooks/01_eda.ipynb`.
-6. **Refresh the Tableau workbook** by pointing it at the exported `data/customer_segments.csv`.
+3. **Convert the workbook to CSVs:** `python scripts/prepare_data.py`
+4. **Build the database** from the project root (psql will ask for your postgres password):
+   ```
+   createdb -U postgres retail
+   psql -U postgres -d retail -f sql/01_create_schema.sql -f sql/02_load_data.sql -f sql/04_clean_transactions.sql -f sql/05_customer_rfm.sql
+   ```
+   On Windows, if `psql` isn't recognized, it's in `CC:\Program Files\PostgreSQL\<version>\bin`. `sql/03_eda.sql` holds the data-quality checks; run its queries one at a time to see them.
+5. **Add your password:** copy `.env.example` to `.env` and set `PG_PASSWORD`.
+6. **Run the notebook:** open `notebooks/01_eda.ipynb` and run all cells. It writes `analytics.customer_segments` to PostgreSQL and `data/customer_segments.csv`.
+7. **Dashboard (optional):** open `dashboard/customer_segmentation_dashboard.twbx` in Tableau Public, or use the [live version](https://public.tableau.com/views/CustomerSegmentation-OnlineRetailRFMK-Means/Dashboard1).
 
 ## Dashboard Preview
 
