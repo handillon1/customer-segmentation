@@ -63,7 +63,7 @@ customer-segmentation/
 │   ├── 04_clean_transactions.sql  # analytics.clean_transactions view (deduplicated)
 │   └── 05_customer_rfm.sql        # analytics.customer_rfm table
 ├── notebooks/
-│   └── 01_eda.ipynb               # EDA, scaling, K-Means, segment labeling
+│   └── customer_segmentation.ipynb               # EDA, scaling, K-Means, segment labeling
 ├── dashboard/
 │   └── customer_segmentation_dashboard.twbx   # Tableau workbook
 ├── data/                          # (gitignored) raw + processed CSVs
@@ -96,7 +96,7 @@ customer-segmentation/
    ```
    On Windows, if `psql` isn't recognized, it's in `CC:\Program Files\PostgreSQL\<version>\bin`. `sql/03_eda.sql` holds the data-quality checks; run its queries one at a time to see them.
 5. **Add your password:** copy `.env.example` to `.env` and set `PG_PASSWORD`.
-6. **Run the notebook:** open `notebooks/01_eda.ipynb` and run all cells. It writes `analytics.customer_segments` to PostgreSQL and `data/customer_segments.csv`.
+6. **Run the notebook:** open `customer_segmentation.ipynb` and run all cells. It writes `analytics.customer_segments` to PostgreSQL and `data/customer_segments.csv`.
 7. **Dashboard (optional):** open `dashboard/customer_segmentation_dashboard.twbx` in Tableau Public, or use the [live version](https://public.tableau.com/views/CustomerSegmentation-OnlineRetailRFMK-Means/Dashboard1).
 
 ## Dashboard Preview
